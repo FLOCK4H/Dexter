@@ -16,6 +16,7 @@ from pathlib import Path
 from dexter_config import ensure_directories, load_config, log_startup_summary, validate_config
 from dexter_logging import configure_root_logging
 from dexter_price import get_solana_price_usd as load_solana_price_usd
+from dexter_pulse402 import add_pulse402_reputation, format_pulse402
 from dexter_time import normalize_unix_timestamp
 
 configure_root_logging(
@@ -420,6 +421,8 @@ class Analyzer:
                     "wallet_reuse_score": wallet_reuse_ratio if wallet_reuse_ratio is not None else 0.0,
                 }
 
+        add_pulse402_reputation(leaderboard)
+
         if show_result:
             logging.info(f"\n{cc.MAGENTA}Leaderboard (Top Performers):{cc.RESET}")
             for rank, (leaderboard_creator, entry) in enumerate(
@@ -448,6 +451,8 @@ class Analyzer:
                 logging.info(f"  Failure Cluster Ratio: {self._format_metric(entry['failure_cluster_ratio'])}")
                 logging.info(f"  Rug Ratio: {entry['rug_ratio']:.2f}")
                 logging.info(f"  Wallet Reuse Ratio: {self._format_metric(entry['wallet_reuse_ratio'])}")
+                if reputation := format_pulse402(entry):
+                    logging.info(f"  Pulse402 Deployer: {reputation}")
 
         if excluded_creator_count > 0:
             logging.info(

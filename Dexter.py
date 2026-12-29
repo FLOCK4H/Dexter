@@ -81,6 +81,7 @@ from dexter_strategy import (
 from dexter_operator import load_control_state, publish_runtime_snapshot, save_control_state
 from dexter_alerts import AlertDispatcher, AlertTargets, TelegramCommandService
 from dexter_mev import MevConfig
+from dexter_pulse402 import format_pulse402
 from dexter_time import (
     normalize_event_payload_timestamp,
     normalize_unix_timestamp,
@@ -4028,6 +4029,7 @@ class Dexter:
 
                 logging.info(f"{cc.LIGHT_CYAN}Top 10 Leaderboard Entries:{cc.RESET}")
                 for rank, (creator, entry) in enumerate(sorted_leaderboard[:10], start=1):
+                    reputation = format_pulse402(entry)
                     logging.info(
                         f"{cc.MAGENTA}"
                         f"Rank {rank}: Creator: {creator}, "
@@ -4036,6 +4038,7 @@ class Dexter:
                         f"Total Mints: {entry['mint_count']}, "
                         f"Total Swaps: {entry['total_swaps']}, "
                         f"Median Market Cap: {entry['median_peak_market_cap']:.2f} USD"
+                        f"{f', Pulse402: {reputation}' if reputation else ''}"
                         f"{cc.RESET}"
                     )
 

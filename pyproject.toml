@@ -57,6 +57,7 @@ py-modules = [
     "dexter_operator",
     "dexter_phase2",
     "dexter_price",
+    "dexter_pulse402",
     "dexter_strategy",
     "dexter_time",
     "key_convert",

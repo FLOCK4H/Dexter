@@ -112,6 +112,22 @@ blank to use the first list entries. Shell environment values override file valu
 configuration and never inherits another project's `.env`.
 
 <details>
+<summary><strong>Optional: Pulse402 deployer reputation</strong></summary>
+
+Set `PULSE402_API_KEY` in `.env` (free key at [pulse402.com](https://pulse402.com))
+to show each top 10 leaderboard creator's total launches, graduations, graduation
+rate, serial-launcher flag and risk label. It appears in the leaderboard logs and
+is saved in the leaderboard entry under `pulse402`. It does not change filtering,
+ranking or entry decisions. Leave the key blank to keep it off.
+
+Enabling it sends those creator wallet addresses to `api.pulse402.com`, a
+third-party service covering mainnet Pump.fun. Results are cached in memory for
+24 hours. A failed lookup logs a warning and the leaderboard continues without it.
+The free tier allows 30 requests per minute and 10,000 Pump.fun calls per month.
+
+</details>
+
+<details>
 <summary><strong>Set up PostgreSQL</strong></summary>
 
 The home screen opens without a database connection. Trading and data collection
